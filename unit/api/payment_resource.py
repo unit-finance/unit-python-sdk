@@ -56,8 +56,8 @@ class PaymentResource(BaseResource):
         else:
             return UnitError.from_json_api(response.json())
 
-    def cancel(self, payment_id: str) -> Union[UnitResponse[PaymentDTO], UnitError]:
-        response = super().post(f"{self.resource}/{payment_id}/cancel")
+    def cancel(self, payment_id: str, timeout: float = None) -> Union[UnitResponse[PaymentDTO], UnitError]:
+        response = super().post(f"{self.resource}/{payment_id}/cancel", timeout=timeout)
         if super().is_20x(response.status_code):
             data = response.json().get("data")
             return UnitResponse[PaymentDTO](DtoDecoder.decode(data), None)

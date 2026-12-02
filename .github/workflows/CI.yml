@@ -1,6 +1,11 @@
 name: CI
 
-on: pull_request_target
+# pull_request, not pull_request_target: this repo is public, and the job runs the PR's own code,
+# so it must not get repository secrets.
+on: pull_request
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -9,8 +14,6 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
-      with:
-        ref: ${{github.event.pull_request.head.sha}}
     - name: Set up Python 3.11
       uses: actions/setup-python@v5
       with:
@@ -20,5 +23,6 @@ jobs:
         python -m pip install --upgrade pip
         if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
     - name: Test with pytest
+      # Only the mocked tests (test_*.py); the upstream *_test.py files call Unit's live sandbox and need a token.
       run: |
-        TOKEN=${{ secrets.UNIT_TOKEN }} py.test
+        py.test e2e_tests/test_*.py
