@@ -1,4 +1,4 @@
 requests~=2.32.3
-backoff~=2.1.2c
+tenacity>=8.2.3
 pytest
 typing_extensions

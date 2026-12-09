@@ -1,5 +1,6 @@
 requests~=2.32.3
 pytest
-backoff
+responses
+tenacity>=8.2.3
 typing_extensions
 setuptools

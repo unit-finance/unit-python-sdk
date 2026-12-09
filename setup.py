@@ -13,7 +13,7 @@ setup(
     keywords=['unit', 'finance', 'banking',
               'banking-as-a-service', 'API', 'SDK'],
     install_requires=[
-        'requests', 'backoff', 'typing_extensions'
+        'requests', 'tenacity', 'typing_extensions'
     ],
     classifiers=[
         'Development Status :: 4 - Beta',
